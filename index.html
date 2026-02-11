@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>MyOS</title>
+<style>
+body {
+margin:0;
+font-family:Arial;
+background:url("https://picsum.photos/1920/1080") no-repeat center/cover;
+overflow:hidden;
+}
+
+#taskbar{
+position:fixed;
+bottom:0;
+width:100%;
+height:40px;
+background:rgba(30,30,30,0.7);
+backdrop-filter:blur(10px);
+color:white;
+display:flex;
+align-items:center;
+padding:0 10px;
+}
+
+#start{
+background:#2196f3;
+border:none;
+color:white;
+padding:5px 10px;
+border-radius:6px;
+}
+
+#time{
+margin-left:auto;
+}
+
+.window{
+position:absolute;
+top:100px;
+left:100px;
+width:300px;
+height:200px;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(10px);
+border-radius:10px;
+box-shadow:0 0 15px black;
+}
+
+.title{
+background:#333;
+color:white;
+padding:5px;
+display:flex;
+justify-content:space-between;
+cursor:move;
+}
+
+.content{
+padding:10px;
+}
+
+button{
+border:none;
+background:red;
+color:white;
+border-radius:50%;
+width:18px;
+height:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="window" id="win">
+<div class="title">
+Браузер
+<button onclick="closeWin()">×</button>
+</div>
+
+<div class="content">
+<input id="url" placeholder="Введите сайт" style="width:100%">
+<button onclick="go()">Открыть</button>
+<iframe id="web" width="100%" height="100"></iframe>
+</div>
+</div>
+
+<div id="taskbar">
+<button id="start" onclick="openWin()">MyOS</button>
+<div id="time"></div>
+</div>
+
+<script>
+function closeWin(){
+win.style.display="none";
+}
+
+function openWin(){
+win.style.display="block";
+}
+
+function go(){
+web.src=url.value;
+}
+
+function clock(){
+let d=new Date();
+time.innerHTML=d.toLocaleTimeString("ru-RU",{timeZone:"Asia/Irkutsk"});
+}
+setInterval(clock,1000);
+clock();
+</script>
+
+</body>
+</html>
